@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEURA. — AI Generation Dashboard</title>
+    <meta name="description" content="Generate stunning AI videos. Fusing human insight with machine precision.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@300;400;500;600&family=Unbounded:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════ BACKGROUND FX ═══════════════════════════════ -->
+    <div class="bg-noise"></div>
+    <div class="bg-glow"></div>
+
+    <!-- ═══════════════════════════════ HEADER ═══════════════════════════════ -->
+    <header id="app-header">
+        <div class="header-left">
+            <div class="logo" id="logo">
+                <span class="logo-text">NEURA<span class="logo-mark">©</span></span>
+            </div>
+            <div class="header-meta">
+                <span class="meta-label">4515 WASHINGTON AVE.</span>
+                <span class="meta-label">MANCHESTER, 39455</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="api-status" id="api-status">
+                <span class="status-dot"></span>
+                <span class="status-text">[NO KEY]</span>
+            </div>
+            <button class="btn btn-icon" id="btn-settings" aria-label="Settings">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════ MAIN LAYOUT ═══════════════════════════ -->
+    <main id="app-main">
+
+        <!-- ─────────────── LEFT PANEL: HERO & CONTROLS ─────────────── -->
+        <aside class="panel panel-left" id="panel-left">
+            <div class="hero-section">
+                <div class="tech-label">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                    [AI AGENCY]
+                </div>
+                <h1 class="hero-title">Fusing - Human Insight with Machine Precision to Craft Smooth Design.</h1>
+            </div>
+
+            <div class="control-section">
+                <!-- Input Mode Tabs -->
+                <div class="tab-group" id="input-mode-tabs">
+                    <button class="tab active" data-mode="text" id="tab-text">TEXT</button>
+                    <button class="tab" data-mode="image" id="tab-image">IMAGE</button>
+                    <button class="tab" data-mode="video" id="tab-video">VIDEO</button>
+                    <button class="tab" data-mode="audio" id="tab-audio">AUDIO</button>
+                </div>
+
+                <div class="control-grid">
+                    <!-- Model Selector -->
+                    <div class="form-group">
+                        <label class="form-label" for="model-select">[01] SELECT MODEL</label>
+                        <div class="select-wrapper">
+                            <select id="model-select" class="form-select">
+                                <optgroup label="Kling">
+                                    <option value="kling-2.6/text-to-video" selected>Kling 2.6 — Tx2V</option>
+                                    <option value="kling-2.6/image-to-video">Kling 2.6 — Im2V</option>
+                                    <option value="kling-3.0">Kling 3.0</option>
+                                </optgroup>
+                                <optgroup label="Sora2">
+                                    <option value="sora2/text-to-video">Sora2 — Tx2V</option>
+                                    <option value="sora2/image-to-video">Sora2 — Im2V</option>
+                                    <option value="sora2-pro/text-to-video">Sora2 Pro — Tx2V</option>
+                                </optgroup>
+                                <optgroup label="Hailuo">
+                                    <option value="hailuo-pro/text-to-video">Hailuo Pro — Tx2V</option>
+                                    <option value="hailuo-pro/image-to-video">Hailuo Pro — Im2V</option>
+                                </optgroup>
+                                <optgroup label="Wan">
+                                    <option value="wan-2.7/text-to-video">Wan 2.7 — Tx2V</option>
+                                    <option value="wan-2.7/image-to-video">Wan 2.7 — Im2V</option>
+                                </optgroup>
+                                <optgroup label="Grok">
+                                    <option value="grok-imagine/text-to-video">Grok Imagine — Tx2V</option>
+                                    <option value="grok-imagine/image-to-video">Grok Imagine — Im2V</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Prompt Field -->
+                    <div class="form-group">
+                        <label class="form-label" for="prompt-input">[02] INSTRUCTION SET</label>
+                        <div class="textarea-wrapper">
+                            <textarea id="prompt-input" class="form-textarea" rows="4" placeholder="DEFINE PARAMETERS...&#10;&#10;e.g. A golden hour timelapse of a futuristic city skyline..."></textarea>
+                            <div class="textarea-decorations">
+                                <span class="corner top-left"></span>
+                                <span class="corner top-right"></span>
+                                <span class="corner bottom-left"></span>
+                                <span class="corner bottom-right"></span>
+                            </div>
+                        </div>
+                        <div class="char-count" id="char-count">// CHARS: 0 / 2000</div>
+                    </div>
+
+                    <!-- Media Upload Area -->
+                    <div class="form-group media-upload-group hidden" id="media-upload-group">
+                        <label class="form-label">[++] MEDIA INPUT</label>
+                        <div class="upload-zone" id="upload-zone">
+                            <div class="upload-zone-content">
+                                <span class="tech-icon">[↑]</span>
+                                <p>DROP ASSET OR <span class="upload-browse">BROWSE FILES</span></p>
+                            </div>
+                            <input type="file" id="file-input" accept="image/*,video/*,audio/*" hidden>
+                        </div>
+                        <div class="upload-preview hidden" id="upload-preview">
+                            <img id="preview-image" class="hidden" alt="Preview">
+                            <video id="preview-video" class="hidden" controls></video>
+                            <audio id="preview-audio" class="hidden" controls></audio>
+                            <button class="btn btn-outline btn-xs" id="btn-remove-media">[X] REMOVE</button>
+                        </div>
+                    </div>
+
+                    <!-- Settings Row -->
+                    <div class="settings-row">
+                        <div class="form-group form-group-sm">
+                            <label class="form-label" for="aspect-ratio">[RATIO]</label>
+                            <div class="select-wrapper">
+                                <select id="aspect-ratio" class="form-select">
+                                    <option value="16:9" selected>16:9 [CINEMA]</option>
+                                    <option value="9:16">9:16 [PORTRAIT]</option>
+                                    <option value="1:1">1:1 [SQUARE]</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-sm">
+                            <label class="form-label" for="duration">[TIME]</label>
+                            <div class="select-wrapper">
+                                <select id="duration" class="form-select">
+                                    <option value="5" selected>5 SEC</option>
+                                    <option value="10">10 SEC</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sound Toggle -->
+                    <div class="form-group">
+                        <label class="toggle-row">
+                            <span class="form-label mb-0">[AUDIO SYNTHESIS]</span>
+                            <span class="toggle">
+                                <input type="checkbox" id="sound-toggle">
+                                <span class="toggle-slider"></span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button class="btn btn-primary btn-submit" id="btn-generate">
+                        <span class="btn-text">INITIALIZE GENERATION</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </div>
+
+                <div class="hero-footer">
+                    <span class="tech-label">[::] v4.0 NEURA ENGINE</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ─────────────── CENTER: QUEUE & GALLERY (AS VIEWPORT) ─────────────── -->
+        <section class="panel panel-center" id="panel-center">
+
+            <!-- Sub-nav Headers -->
+            <div class="viewport-header">
+                <div class="tech-label">-- INTELLIGENT PROTOTYPING</div>
+                <div class="view-tabs" id="view-tabs">
+                    <button class="view-tab active" data-view="queue" id="view-queue">
+                        QUEUE <span class="badge" id="queue-badge">[0]</span>
+                    </button>
+                    <button class="view-tab" data-view="gallery" id="view-gallery">GALLERY</button>
+                    <button class="view-tab" data-view="history" id="view-history">HISTORY</button>
+                </div>
+            </div>
+
+            <div class="viewport-content">
+                <!-- Queue View -->
+                <div class="view active" id="queue-view">
+                    <div class="empty-state" id="queue-empty">
+                        <div class="empty-marquee">SYSTEM IDLE // AWAITING INPUT // </div>
+                    </div>
+                    <div class="task-list" id="task-list"></div>
+                </div>
+
+                <!-- Gallery View -->
+                <div class="view" id="gallery-view">
+                    <div class="empty-state" id="gallery-empty">
+                        <div class="empty-marquee">NO ASSETS RENDERED // </div>
+                    </div>
+                    <div class="gallery-grid" id="gallery-grid"></div>
+                </div>
+
+                <!-- History View -->
+                <div class="view" id="history-view">
+                    <div class="empty-state" id="history-empty">
+                        <div class="empty-marquee">LOG EMPTY // </div>
+                    </div>
+                    <div class="history-list" id="history-list"></div>
+                </div>
+            </div>
+
+            <!-- Fake Quote Context details -->
+            <div class="viewport-footer">
+                <div class="footer-quote">
+                    <span class="quote-mark">“</span>
+                    Their AI first approach brought clarity and consistency to our entire platform. We never launched faster.
+                    <span class="quote-author">— SYSTEM ARCHITECT</span>
+                </div>
+                <div class="footer-logos">
+                    <span>CloudWatch</span>
+                    <span>Boltshift</span>
+                    <span>Epicurious</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══════════════════════════ SETTINGS MODAL ═══════════════════════════ -->
+    <div class="modal-overlay hidden" id="settings-modal">
+        <div class="modal brutalist-modal">
+            <div class="modal-header">
+                <h2>[ SYSTEM CONFIG ]</h2>
+                <button class="btn btn-icon btn-close" id="btn-close-settings">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label" for="api-key-input">AUTHENTICATION TOKEN</label>
+                    <div class="input-group">
+                        <input type="password" id="api-key-input" class="form-input" placeholder="PROVIDE KEY...">
+                        <button class="btn btn-outline" id="btn-toggle-key" title="Show/Hide">VIEW</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">POLL FREQUENCY (MS)</label>
+                    <div class="select-wrapper">
+                        <select id="poll-interval" class="form-select">
+                            <option value="3000">3000ms [AGGRESSIVE]</option>
+                            <option value="5000" selected>5000ms [STANDARD]</option>
+                            <option value="15000">15000ms [RELAXED]</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-primary w-full" id="btn-save-settings">UPDATE REGISTRY</button>
+                <div class="danger-zone mt-6">
+                    <div class="tech-label danger">[!!] DESTRUCTIVE ACTION</div>
+                    <button class="btn btn-outline btn-danger w-full mt-2" id="btn-clear-data">PURGE ALL DATA</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════ VIDEO PREVIEW MODAL ═══════════════════════ -->
+    <div class="modal-overlay hidden" id="preview-modal">
+        <div class="modal brutalist-modal modal-lg">
+            <div class="modal-header">
+                <h2 id="preview-title">[ ASSET PREVIEW ]</h2>
+                <button class="btn btn-icon btn-close" id="btn-close-preview">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body modal-body-video">
+                <div class="video-container">
+                    <video id="modal-video" controls autoplay class="modal-video-player"></video>
+                    <span class="corner top-left"></span>
+                    <span class="corner top-right"></span>
+                    <span class="corner bottom-left"></span>
+                    <span class="corner bottom-right"></span>
+                </div>
+                <div class="preview-details" id="preview-details"></div>
+                <div class="preview-actions">
+                    <a class="btn btn-primary" id="btn-download" href="#" download target="_blank">
+                        [DOWNLOAD ASSET ↓]
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════ TOAST CONTAINER ═══════════════════════════ -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
