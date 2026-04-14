@@ -1,0 +1,9 @@
+{
+  "name": "vercel-plugin",
+  "version": "1.0.0",
+  "description": "Official Vercel plugin for agents to manage Vercel deployments, CLI, and platform best practices.",
+  "author": "Vercel",
+  "repository": "https://github.com/vercel/vercel-plugin",
+  "skills": ["vercel-deploy", "vercel-env"],
+  "agents": ["vercel-architect"]
+}
